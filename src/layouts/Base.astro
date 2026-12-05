@@ -1,0 +1,58 @@
+---
+import "../styles/global.css";
+import { dictionaries, LANGS, pathFor, type Lang } from "../i18n";
+import { SITE_URL, CONTACT_EMAIL } from "../config";
+import bricolage from "../fonts/bricolage-grotesque-latin-wght-normal.woff2?url";
+import instrument from "../fonts/instrument-sans-latin-wght-normal.woff2?url";
+import arabic400 from "../fonts/ibm-plex-sans-arabic-arabic-400-normal.woff2?url";
+import arabic600 from "../fonts/ibm-plex-sans-arabic-arabic-600-normal.woff2?url";
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = dictionaries[lang];
+const url = (l: Lang) => new URL(pathFor(l), SITE_URL).href;
+const preload = lang === "ar" ? [arabic400, arabic600, instrument] : [bricolage, instrument];
+const ogImage = new URL("/og.png", SITE_URL).href;
+const ld = {
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  name: "Marouane El Aasri",
+  description: t.jsonLd.description,
+  url: url(lang),
+  email: CONTACT_EMAIL,
+  areaServed: "Tangier, Morocco",
+  address: { "@type": "PostalAddress", addressLocality: "Tangier", addressCountry: "MA" },
+  inLanguage: ["fr", "ar", "en"],
+};
+---
+<!doctype html>
+<html lang={t.lang} dir={t.dir}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{t.meta.title}</title>
+    <meta name="description" content={t.meta.description} />
+    <meta name="theme-color" content="#E9ECE8" />
+    <link rel="canonical" href={url(lang)} />
+    {LANGS.map((l) => <link rel="alternate" hreflang={l} href={url(l)} />)}
+    <link rel="alternate" hreflang="x-default" href={url("fr")} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Marouane El Aasri" />
+    <meta property="og:title" content={t.meta.title} />
+    <meta property="og:description" content={t.meta.description} />
+    <meta property="og:url" content={url(lang)} />
+    <meta property="og:locale" content={t.locale} />
+    {LANGS.filter((l) => l !== lang).map((l) => <meta property="og:locale:alternate" content={dictionaries[l].locale} />)}
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    {preload.map((href) => <link rel="preload" href={href} as="font" type="font/woff2" crossorigin />)}
+    <script type="application/ld+json" set:html={JSON.stringify(ld)} />
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

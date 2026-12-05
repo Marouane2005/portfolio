@@ -1,0 +1,226 @@
+---
+import { Image } from "astro:assets";
+import Base from "../layouts/Base.astro";
+import Icon from "./Icon.astro";
+import { dictionaries, LANGS, pathFor, fill, type Lang } from "../i18n";
+import {
+  FIRST_CLIENT_DEAL_ENABLED as DEAL_ON, FIRST_CLIENT_DEAL_PRICE as DEAL_PRICE, FIRST_CLIENT_DEAL_SLOTS as DEAL_SLOTS,
+  PLANS, FEATURES, ABROAD_PRICES, WORK, CALL_NUMBER, WHATSAPP_NUMBER, CONTACT_EMAIL,
+  waLink, telLink, mailLink, formatAmount, displayPhone,
+} from "../config";
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = dictionaries[lang];
+
+const shots = import.meta.glob<{ default: ImageMetadata }>("../assets/work/*.webp", { eager: true });
+const shot = (id: string) => shots[`../assets/work/${id}.webp`].default;
+
+const money = (n: number) => `${formatAmount(n, lang)} ${t.currency}`;
+const dealVars = { price: formatAmount(DEAL_PRICE, lang), currency: t.currency, slots: DEAL_SLOTS };
+const wa = waLink(t.messages.whatsapp);
+const waDeal = waLink(t.messages.whatsappDeal);
+const weeks = (w: number | null) =>
+  w === null ? t.offers.weeks.none : w === 1 ? t.offers.weeks.one : fill(t.offers.weeks.other, { n: w });
+const abroadAmount = (n: number) => `${formatAmount(n, lang)} ${ABROAD_PRICES.currencies.join(" / ")}`;
+const year = new Date().getFullYear();
+---
+<Base lang={lang}>
+  <a class="skip" href="#main">{t.nav.skip}</a>
+
+  <div class="wrap">
+    <header class="site-header">
+      <a class="wordmark" href={pathFor(lang)}><span class="mark" aria-hidden="true"></span>Marouane El Aasri</a>
+      <nav class="site-nav" aria-label={t.nav.menu}>
+        <a href="#work">{t.nav.work}</a>
+        <a href="#offers">{t.nav.offers}</a>
+        <a href="#contact">{t.nav.contact}</a>
+      </nav>
+      <div class="lang-switch" role="group" aria-label={t.nav.langs}>
+        {LANGS.map((l) => (
+          <a href={pathFor(l)} lang={l} hreflang={l} aria-current={l === lang ? "true" : undefined} aria-label={dictionaries[l].langName}>{l}</a>
+        ))}
+      </div>
+    </header>
+  </div>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap hero-grid">
+        <div class="hero-title">
+          <p class="label hero-role"><span class="mark" aria-hidden="true"></span>{t.hero.role} · {t.hero.city}</p>
+          <h1 id="hero-title">{t.hero.title}</h1>
+        </div>
+        <dl class="facts hero-facts">
+          {t.hero.facts.map((f) => (
+            <div><dt class="label">{f.k}</dt><dd>{f.v}</dd></div>
+          ))}
+        </dl>
+        <div class="hero-lead">
+          <p>{t.hero.lead}</p>
+          <div class="hero-actions">
+            <a class="btn" href={wa} target="_blank" rel="noopener noreferrer">
+              <Icon name="message" />{t.hero.whatsapp}
+            </a>
+            <a class="link-arrow" href="#work">{t.hero.work}<Icon name="arrow-right" class="flip nudge" /></a>
+          </div>
+          {DEAL_ON && (
+            <p class="hero-deal">
+              <span class="mark" aria-hidden="true"></span>
+              <span>{fill(t.hero.dealLine, dealVars)}<a class="link-arrow" href="#offers" style="min-block-size:0">{t.hero.dealLink}</a></span>
+            </p>
+          )}
+        </div>
+      </div>
+    </section>
+
+    <section id="work" class="section" aria-labelledby="work-title">
+      <div class="wrap section-grid">
+        <div class="section-rail">
+          <div class="section-rail-inner">
+            <span class="label section-no num">{t.work.index}</span>
+            <h2 id="work-title">{t.work.title}</h2>
+            <p>{t.work.intro}</p>
+          </div>
+        </div>
+        <div class="section-body">
+          <ol class="work-list">
+            {WORK.map((w, i) => {
+              const item = t.work.items[w.id];
+              return (
+                <li class="work-item">
+                  <div class="work-meta">
+                    <p class="label"><span class="num">{String(i + 1).padStart(2, "0")}</span><span>{t.work.demoIn} {w.demoLang}</span></p>
+                    <h3><span class="ltr">{item.name}</span></h3>
+                    <p>{item.type}</p>
+                    <a class="link-arrow" href={w.url} target="_blank" rel="noopener noreferrer">
+                      {t.work.visit}<span class="sr-only"> {item.name} {t.work.opens}</span><Icon name="arrow-up-right" class="nudge-up" />
+                    </a>
+                  </div>
+                  <div class="work-shot">
+                    <a href={w.url} target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">
+                      <Image src={shot(w.id)} alt="" widths={[640, 960, 1280]} sizes="(min-width: 64rem) 640px, calc(100vw - 40px)" format="webp" quality={78} />
+                    </a>
+                    <span class="sr-only">{item.alt}</span>
+                  </div>
+                </li>
+              );
+            })}
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section id="offers" class="section" aria-labelledby="offers-title">
+      <div class="wrap section-grid">
+        <div class="section-rail">
+          <div class="section-rail-inner">
+            <span class="label section-no num">{t.offers.index}</span>
+            <h2 id="offers-title">{t.offers.title}</h2>
+            <p>{t.offers.intro}</p>
+          </div>
+        </div>
+        <div class="section-body">
+          <table class="plans">
+            <caption class="sr-only">{t.offers.title}</caption>
+            <colgroup><col class="c-label" /><col /><col /></colgroup>
+            <thead>
+              <tr>
+                <th scope="col"><span class="label">{t.offers.feature}</span></th>
+                <th scope="col"><span class="plan-name">Starter</span><span class="plan-price"><span class="ltr">{formatAmount(PLANS.starter.price, lang)}</span> <small>{t.currency}</small></span></th>
+                <th scope="col"><span class="plan-name">Pro</span><span class="plan-price"><span class="ltr">{formatAmount(PLANS.pro.price, lang)}</span> <small>{t.currency}</small></span></th>
+              </tr>
+            </thead>
+            <tbody>
+              {FEATURES.map((f) => (
+                <tr>
+                  <th scope="row">{t.offers.features[f.id as keyof typeof t.offers.features]}</th>
+                  {([f.starter, f.pro] as const).map((v) => (
+                    <td>
+                      {typeof v === "number" ? (
+                        <span class="val">{fill(t.offers.upTo, { n: v })}</span>
+                      ) : v ? (
+                        <span class="yes"><Icon name="check" /><span class="sr-only">{t.offers.yes}</span></span>
+                      ) : (
+                        <span class="no"><Icon name="minus" /><span class="sr-only">{t.offers.no}</span></span>
+                      )}
+                    </td>
+                  ))}
+                </tr>
+              ))}
+              <tr>
+                <th scope="row">{t.offers.delivery}</th>
+                <td>{weeks(PLANS.starter.deliveryWeeks)}</td>
+                <td>{weeks(PLANS.pro.deliveryWeeks)}</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <ul class="offer-notes">
+            <li><span class="mark" aria-hidden="true"></span><strong>{t.offers.process}</strong></li>
+            {ABROAD_PRICES.enabled && (
+              <li><span class="mark" aria-hidden="true"></span><span>{fill(t.offers.abroad, { starter: abroadAmount(ABROAD_PRICES.starter), pro: abroadAmount(ABROAD_PRICES.pro), currencies: ABROAD_PRICES.currencies.join(", ") })}</span></li>
+            )}
+          </ul>
+
+          {DEAL_ON && (
+            <aside class="deal on-dark" aria-labelledby="deal-title">
+              <div>
+                <p class="label">{t.offers.deal.slots.replace("{slots}", String(DEAL_SLOTS))}</p>
+                <h3 id="deal-title">{t.offers.deal.title}</h3>
+                <p>{fill(t.offers.deal.body, dealVars)}</p>
+              </div>
+              <div>
+                <p class="deal-price"><span class="ltr">{formatAmount(DEAL_PRICE, lang)}</span><small>{t.currency}</small></p>
+                <div class="deal-slots" aria-hidden="true">{Array.from({ length: DEAL_SLOTS }, () => <i></i>)}</div>
+                <a class="btn btn-light" href={waDeal} target="_blank" rel="noopener noreferrer"><Icon name="message" />{t.offers.deal.cta}</a>
+              </div>
+            </aside>
+          )}
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="section" aria-labelledby="contact-title">
+      <div class="wrap section-grid">
+        <div class="section-rail">
+          <div class="section-rail-inner">
+            <span class="label section-no num">{t.contact.index}</span>
+            <h2 id="contact-title">{t.contact.title}</h2>
+            <p>{t.contact.lead}</p>
+          </div>
+        </div>
+        <div class="section-body">
+          <ul class="contact-list">
+            <li>
+              <a class="contact-row contact-primary" href={wa} target="_blank" rel="noopener noreferrer">
+                <span><span class="label">{t.contact.whatsapp} · {t.contact.whatsappNote}</span><span class="value"><span class="ltr">{displayPhone(WHATSAPP_NUMBER)}</span></span></span>
+                <Icon name="message" />
+              </a>
+            </li>
+            <li>
+              <a class="contact-row" href={telLink}>
+                <span><span class="label">{t.contact.call} · {t.contact.callNote}</span><span class="value"><span class="ltr">{displayPhone(CALL_NUMBER)}</span></span></span>
+                <Icon name="phone" />
+              </a>
+            </li>
+            <li>
+              <a class="contact-row" href={mailLink(t.messages.emailSubject)}>
+                <span><span class="label">{t.contact.email} · {t.contact.emailNote}</span><span class="value"><span class="ltr">{CONTACT_EMAIL}</span></span></span>
+                <Icon name="mail" />
+              </a>
+            </li>
+          </ul>
+          {DEAL_ON && <p class="contact-note"><span class="mark" aria-hidden="true" style="transform:translateY(-2px)"></span>{fill(t.contact.dealNote, dealVars)}</p>}
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-row">
+      <p>© {year} {t.footer.line}</p>
+      <a href="#main" class="link-arrow" style="text-decoration:none">{t.footer.top}</a>
+    </div>
+  </footer>
+</Base>
