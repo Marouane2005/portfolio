@@ -1,7 +1,7 @@
 /*
- * DIRECTION: "Strait timetable". Tangier sits on the Strait of Gibraltar, so the
- * page reads like a printed departures schedule: hairline rules, numbered rows,
- * mono labels, one signal-red accent on cool grey paper. Typographic, not boxed.
+ * DIRECTION: "Strait timetable". The page reads like a
+ * printed departures schedule: hairline rules, numbered rows, mono labels,
+ * one signal-red accent on cool grey paper. Typographic, not boxed.
  *
  * TOKENS
  *   paper ramp  : 50 #F3F5F2 | 100 #E9ECE8 (page) | 200 #DDE1DC | 300 #BFC6C0 (rules)

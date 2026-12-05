@@ -73,7 +73,7 @@ export const FEATURES: ReadonlyArray<{
 ];
 
 // ---------------------------------------------------------------------------
-// Prices outside Morocco (same amount in EUR, GBP or USD)
+// International prices (same amount in EUR, GBP or USD)
 // ---------------------------------------------------------------------------
 export const ABROAD_PRICES = {
   enabled: true,

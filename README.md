@@ -1,6 +1,6 @@
 # Marouane El Aasri, portfolio
 
-One-page site selling website builds to businesses in Morocco and abroad. Astro (static output) and Tailwind CSS 4, no client-side framework, self-hosted fonts. Three languages on separate static routes: French `/` (default), Arabic `/ar/` (RTL), English `/en/`.
+One-page site selling website builds to businesses worldwide. Astro (static output) and Tailwind CSS 4, no client-side framework, self-hosted fonts. Three languages on separate static routes: French `/` (default), Arabic `/ar/` (RTL), English `/en/`.
 
 ## Run
 
@@ -20,7 +20,7 @@ Everything numeric lives in `src/config.ts`:
 | `FIRST_CLIENT_DEAL_ENABLED` | `true` shows the deal band, the hero line and the contact note. `false` removes all three; the page stays complete. |
 | `FIRST_CLIENT_DEAL_PRICE` / `FIRST_CLIENT_DEAL_SLOTS` | Deal price in DH and number of slots. |
 | `PLANS`, `FEATURES` | Starter and Pro prices, delivery time, and the feature matrix rows. |
-| `ABROAD_PRICES` | Prices outside Morocco (EUR / GBP / USD). `enabled: false` hides the line. |
+| `ABROAD_PRICES` | International prices (EUR / GBP / USD). `enabled: false` hides the line. |
 | `WHATSAPP_NUMBER` | Builds the `wa.me` link (digits only) with a greeting in the active language. |
 | `CALL_NUMBER`, `CONTACT_EMAIL` | `tel:` and `mailto:` links. |
 | `WORK` | The demo sites shown in the Work section. |
