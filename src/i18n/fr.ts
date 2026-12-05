@@ -8,12 +8,11 @@ export const fr = {
   meta: {
     title: "Marouane El Aasri, développeur web",
     description:
-      "Sites web pour les commerces et entreprises, partout (Maroc et à l'étranger), livrés vite. Starter 3 000 DH, Pro 5 000 DH. Aperçu gratuit avant tout paiement.",
+      "Sites web pour les commerces et entreprises, partout dans le monde, livrés vite. Starter 3 000 DH, Pro 5 000 DH. Aperçu gratuit avant tout paiement.",
   },
   nav: { work: "Travaux", offers: "Offres", contact: "Contact", skip: "Aller au contenu", menu: "Sections", langs: "Langue" },
   hero: {
     role: "Développeur web",
-    city: "Tanger, Maroc",
     title: "Des sites web pour les commerces, partout, livrés vite.",
     lead: "Je conçois et je développe votre site, de la maquette à la mise en ligne. Vous voyez un aperçu gratuit avant de payer quoi que ce soit.",
     whatsapp: "Écrire sur WhatsApp",
@@ -21,7 +20,6 @@ export const fr = {
     dealLine: "Offre premier client : {price} {currency} pour les {slots} premiers.",
     dealLink: "Voir l'offre",
     facts: [
-      { k: "Basé à", v: "Tanger, 35,76° N 5,83° O" },
       { k: "Langues des sites", v: "Français, arabe, anglais" },
       { k: "Délai Starter", v: "Environ 1 semaine" },
       { k: "Paiement", v: "Après l'aperçu gratuit" },
@@ -63,7 +61,7 @@ export const fr = {
       analytics: "Statistiques de visites",
     },
     process: "Aperçu gratuit d'abord. Aucun paiement avant que vous ayez vu votre site.",
-    abroad: "Hors du Maroc :",
+    abroad: "À l'international :",
     deal: {
       title: "Offre premier client",
       body: "Un site pour votre activité à {price} {currency}, pour mes {slots} premiers clients. En échange : un témoignage et un avis Google une fois le site en ligne.",
@@ -83,13 +81,13 @@ export const fr = {
     emailNote: "Pour les détails",
     dealNote: "Offre premier client en cours : {price} {currency}.",
   },
-  footer: { line: "Marouane El Aasri, développeur web, Tanger.", top: "Haut de page" },
+  footer: { line: "Marouane El Aasri, développeur web.", top: "Haut de page" },
   messages: {
     whatsapp: "Bonjour Marouane, je voudrais un site web pour mon activité. Pouvez-vous m'en dire plus ?",
     whatsappDeal: "Bonjour Marouane, je suis intéressé par l'offre premier client pour mon site web.",
     emailSubject: "Site web pour mon activité",
   },
-  jsonLd: { description: "Développeur web basé à Tanger : sites vitrines pour commerces et entreprises, au Maroc et à l'étranger." },
+  jsonLd: { description: "Développeur web : sites vitrines pour commerces et entreprises, partout dans le monde." },
 };
 
 export type Dict = typeof fr;

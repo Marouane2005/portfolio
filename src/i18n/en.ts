@@ -9,12 +9,11 @@ export const en: Dict = {
   meta: {
     title: "Marouane El Aasri, web developer",
     description:
-      "Websites for businesses anywhere, in Morocco and abroad, delivered fast. Starter 3,000 DH, Pro 5,000 DH. Free preview before any payment.",
+      "Websites for businesses anywhere in the world, delivered fast. Starter 3,000 DH, Pro 5,000 DH. Free preview before any payment.",
   },
   nav: { work: "Work", offers: "Offers", contact: "Contact", skip: "Skip to content", menu: "Sections", langs: "Language" },
   hero: {
     role: "Web developer",
-    city: "Tangier, Morocco",
     title: "Websites for businesses anywhere, delivered fast.",
     lead: "I design and build your site, from layout to launch. You see a free preview before you pay anything.",
     whatsapp: "Message on WhatsApp",
@@ -22,7 +21,6 @@ export const en: Dict = {
     dealLine: "First-client deal: {price} {currency} for the first {slots}.",
     dealLink: "See the deal",
     facts: [
-      { k: "Based in", v: "Tangier, 35.76° N 5.83° W" },
       { k: "Site languages", v: "French, Arabic, English" },
       { k: "Starter delivery", v: "About 1 week" },
       { k: "Payment", v: "After the free preview" },
@@ -64,7 +62,7 @@ export const en: Dict = {
       analytics: "Visit analytics",
     },
     process: "Free preview first. No payment before you have seen your site.",
-    abroad: "Outside Morocco:",
+    abroad: "International:",
     deal: {
       title: "First-client deal",
       body: "A site for your business at {price} {currency}, for my first {slots} clients. In return: a testimonial and a Google review once the site is live.",
@@ -84,11 +82,11 @@ export const en: Dict = {
     emailNote: "For details",
     dealNote: "First-client deal open: {price} {currency}.",
   },
-  footer: { line: "Marouane El Aasri, web developer, Tangier.", top: "Back to top" },
+  footer: { line: "Marouane El Aasri, web developer.", top: "Back to top" },
   messages: {
     whatsapp: "Hello Marouane, I would like a website for my business. Can you tell me more?",
     whatsappDeal: "Hello Marouane, I am interested in the first-client deal for my website.",
     emailSubject: "Website for my business",
   },
-  jsonLd: { description: "Web developer based in Tangier: websites for businesses in Morocco and abroad." },
+  jsonLd: { description: "Web developer: websites for businesses worldwide." },
 };
