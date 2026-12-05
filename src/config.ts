@@ -104,10 +104,13 @@ export const mailLink = (subject: string) =>
 
 /**
  * Latin digits in every language. French and Arabic group thousands with a
- * narrow no-break space ("3 000"), English with a comma ("3,000").
+ * no-break space ("3 000"), English with a comma ("3,000").
  */
-export const formatAmount = (n: number, lang: "fr" | "ar" | "en" = "fr") =>
-  String(n).replace(/\B(?=(\d{3})+(?!\d))/g, lang === "en" ? "," : "\u202F");
+export const formatAmount = (n: number, lang: "fr" | "ar" | "en" = "fr") => {
+  const s = String(n).replace(/\B(?=(\d{3})+(?!\d))/g, lang === "en" ? "," : "\u00A0");
+  // Isolate the number so it keeps its order inside right-to-left sentences.
+  return lang === "ar" ? `\u2066${s}\u2069` : s;
+};
 
 /** "+212605375600" -> "+212 6 05 37 56 00" (Moroccan mobile grouping). */
 export const displayPhone = (n: string) =>

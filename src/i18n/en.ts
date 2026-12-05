@@ -64,7 +64,7 @@ export const en: Dict = {
       analytics: "Visit analytics",
     },
     process: "Free preview first. No payment before you have seen your site.",
-    abroad: "Outside Morocco: {starter} (Starter) and {pro} (Pro), in {currencies}.",
+    abroad: "Outside Morocco:",
     deal: {
       title: "First-client deal",
       body: "A site for your business at {price} {currency}, for my first {slots} clients. In return: a testimonial and a Google review once the site is live.",

@@ -16,7 +16,6 @@ const t = dictionaries[lang];
 const shots = import.meta.glob<{ default: ImageMetadata }>("../assets/work/*.webp", { eager: true });
 const shot = (id: string) => shots[`../assets/work/${id}.webp`].default;
 
-const money = (n: number) => `${formatAmount(n, lang)} ${t.currency}`;
 const dealVars = { price: formatAmount(DEAL_PRICE, lang), currency: t.currency, slots: DEAL_SLOTS };
 const wa = waLink(t.messages.whatsapp);
 const waDeal = waLink(t.messages.whatsappDeal);
@@ -127,8 +126,8 @@ const year = new Date().getFullYear();
             <thead>
               <tr>
                 <th scope="col"><span class="label">{t.offers.feature}</span></th>
-                <th scope="col"><span class="plan-name">Starter</span><span class="plan-price"><span class="ltr">{formatAmount(PLANS.starter.price, lang)}</span> <small>{t.currency}</small></span></th>
-                <th scope="col"><span class="plan-name">Pro</span><span class="plan-price"><span class="ltr">{formatAmount(PLANS.pro.price, lang)}</span> <small>{t.currency}</small></span></th>
+                <th scope="col"><span class="plan-name">Starter</span><span class="plan-price"><span class="ltr">{formatAmount(PLANS.starter.price, lang)}</span><small>{t.currency}</small></span></th>
+                <th scope="col"><span class="plan-name">Pro</span><span class="plan-price"><span class="ltr">{formatAmount(PLANS.pro.price, lang)}</span><small>{t.currency}</small></span></th>
               </tr>
             </thead>
             <tbody>
@@ -159,20 +158,19 @@ const year = new Date().getFullYear();
           <ul class="offer-notes">
             <li><span class="mark" aria-hidden="true"></span><strong>{t.offers.process}</strong></li>
             {ABROAD_PRICES.enabled && (
-              <li><span class="mark" aria-hidden="true"></span><span>{fill(t.offers.abroad, { starter: abroadAmount(ABROAD_PRICES.starter), pro: abroadAmount(ABROAD_PRICES.pro), currencies: ABROAD_PRICES.currencies.join(", ") })}</span></li>
+              <li><span class="mark" aria-hidden="true"></span><span>{t.offers.abroad}<span class="ltr num block">Starter {abroadAmount(ABROAD_PRICES.starter)}</span><span class="ltr num block">Pro {abroadAmount(ABROAD_PRICES.pro)}</span></span></li>
             )}
           </ul>
 
           {DEAL_ON && (
             <aside class="deal on-dark" aria-labelledby="deal-title">
               <div>
-                <p class="label">{t.offers.deal.slots.replace("{slots}", String(DEAL_SLOTS))}</p>
                 <h3 id="deal-title">{t.offers.deal.title}</h3>
                 <p>{fill(t.offers.deal.body, dealVars)}</p>
               </div>
               <div>
                 <p class="deal-price"><span class="ltr">{formatAmount(DEAL_PRICE, lang)}</span><small>{t.currency}</small></p>
-                <div class="deal-slots" aria-hidden="true">{Array.from({ length: DEAL_SLOTS }, () => <i></i>)}</div>
+                <div class="deal-slots"><span aria-hidden="true" class="squares">{Array.from({ length: DEAL_SLOTS }, () => <i></i>)}</span><span class="label">{fill(t.offers.deal.slots, { slots: DEAL_SLOTS })}</span></div>
                 <a class="btn btn-light" href={waDeal} target="_blank" rel="noopener noreferrer"><Icon name="message" />{t.offers.deal.cta}</a>
               </div>
             </aside>

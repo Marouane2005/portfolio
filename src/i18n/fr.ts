@@ -63,7 +63,7 @@ export const fr = {
       analytics: "Statistiques de visites",
     },
     process: "Aperçu gratuit d'abord. Aucun paiement avant que vous ayez vu votre site.",
-    abroad: "Hors du Maroc : {starter} (Starter) et {pro} (Pro), en {currencies}.",
+    abroad: "Hors du Maroc :",
     deal: {
       title: "Offre premier client",
       body: "Un site pour votre activité à {price} {currency}, pour mes {slots} premiers clients. En échange : un témoignage et un avis Google une fois le site en ligne.",

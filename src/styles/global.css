@@ -189,10 +189,11 @@ a:hover .nudge-up { transform: translate(2px, -2px); }
 .hero { padding-block: 48px 64px; }
 @media (min-width: 64rem) { .hero { padding-block: 96px 96px; } }
 .hero-grid { display: grid; gap: 48px; }
+.hero-facts { order: 3; }
 @media (min-width: 64rem) { .hero-grid { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 32px; row-gap: 48px; } }
 .hero h1 { font-size: clamp(2.25rem, 1rem + 5.4vw, 4.5rem); max-inline-size: 15ch; }
 html[lang="ar"] .hero h1 { font-size: clamp(2.25rem, 1.2rem + 4.6vw, 4rem); max-inline-size: 17ch; }
-@media (min-width: 64rem) { .hero-title { grid-column: 1 / span 9; } .hero-facts { grid-column: 10 / span 3; align-self: end; } .hero-lead { grid-column: 1 / span 7; } }
+@media (min-width: 64rem) { .hero-title { grid-column: 1 / span 9; } .hero-facts { grid-column: 10 / span 3; align-self: end; order: 0; } .hero-lead { grid-column: 1 / span 7; } }
 .hero-role { display: flex; align-items: center; gap: 12px; margin-block-end: 24px; }
 .hero-lead p { font-size: 20px; line-height: 1.5; color: var(--color-ink-700); max-inline-size: 36rem; }
 .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px; margin-block-start: 32px; }
@@ -233,7 +234,7 @@ html[lang="ar"] .hero h1 { font-size: clamp(2.25rem, 1.2rem + 4.6vw, 4rem); max-
 .plans thead th { border-block-end: 2px solid var(--color-ink-900); padding-block: 0 16px; }
 .plans .plan-name { font-family: var(--font-display); font-size: 24px; font-weight: 600; letter-spacing: -0.01em; display: block; }
 .plans .plan-price { display: block; margin-block-start: 8px; font-family: var(--font-mono); font-variant-numeric: tabular-nums; font-size: 20px; font-weight: 500; line-height: 1.3; }
-.plans .plan-price small { display: block; font-size: 14px; color: var(--color-ink-500); font-weight: 400; }
+.plans .plan-price small { font-size: 14px; color: var(--color-ink-500); font-weight: 400; margin-inline-start: 8px; }
 .plans tbody th { font-weight: 400; color: var(--color-ink-900); }
 .plans td .yes { color: var(--color-signal-600); }
 .plans td .no { color: var(--color-ink-500); }
@@ -247,12 +248,13 @@ html[lang="ar"] .hero h1 { font-size: clamp(2.25rem, 1.2rem + 4.6vw, 4rem); max-
 .deal { margin-block-start: 64px; background: var(--color-ink-900); color: var(--color-paper-50); padding: 32px 24px; display: grid; gap: 32px; }
 @media (min-width: 48rem) { .deal { padding: 48px; grid-template-columns: minmax(0, 1fr) auto; align-items: end; column-gap: 48px; } }
 .deal .label { color: var(--color-paper-300); }
-.deal h3 { font-size: 30px; margin-block-start: 12px; }
+.deal h3 { font-size: 30px; }
 .deal p { margin: 16px 0 0; color: var(--color-paper-200); max-inline-size: 34rem; }
-.deal-price { font-family: var(--font-display); font-size: clamp(3rem, 2rem + 4vw, 4.5rem); line-height: 1; font-weight: 600; letter-spacing: -0.03em; color: var(--color-signal-300); white-space: nowrap; }
+.deal .deal-price { font-family: var(--font-display); font-size: clamp(3rem, 2rem + 4vw, 4.5rem); line-height: 1; font-weight: 600; letter-spacing: -0.03em; color: var(--color-signal-300); white-space: nowrap; }
 html[lang="ar"] .deal-price { letter-spacing: 0; }
-.deal-price small { font-size: 20px; letter-spacing: 0; font-weight: 500; margin-inline-start: 8px; color: var(--color-paper-200); }
+.deal .deal-price small { font-size: 20px; letter-spacing: 0; font-weight: 500; margin-inline-start: 8px; color: var(--color-paper-200); }
 .deal-slots { display: flex; align-items: center; gap: 8px; margin-block: 16px 24px; }
+.deal-slots .squares { display: flex; gap: 8px; }
 .deal-slots i { display: block; inline-size: 16px; block-size: 16px; border: 2px solid var(--color-signal-300); background: var(--color-signal-300); }
 .deal-slots .label { margin-inline-start: 8px; }
 
@@ -282,3 +284,4 @@ html[lang="ar"] .contact-row .value { letter-spacing: 0; }
   *, *::before, *::after { transition-duration: 0.001ms !important; animation-duration: 0.001ms !important; }
   .nudge, .nudge-up, .work-shot a { transform: none !important; }
 }
+.offer-notes .ltr.block { display: block; }

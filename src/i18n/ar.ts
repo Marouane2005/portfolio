@@ -19,7 +19,7 @@ export const ar: Dict = {
     lead: "أصمّم موقعك وأبرمجه من الفكرة حتى النشر. تشاهد معاينة مجانية قبل أن تدفع أي مبلغ.",
     whatsapp: "راسلني على واتساب",
     work: "شاهد الأعمال",
-    dealLine: "عرض أول زبون: {price} {currency} لأول {slots}.",
+    dealLine: "عرض أول زبون: {price} {currency} لأول {slots} زبائن.",
     dealLink: "تفاصيل العرض",
     facts: [
       { k: "المقر", v: "طنجة، 35.76° شمالاً 5.83° غرباً" },
@@ -64,7 +64,7 @@ export const ar: Dict = {
       analytics: "إحصائيات الزيارات",
     },
     process: "معاينة مجانية أولاً. لا تدفع شيئاً قبل أن ترى موقعك.",
-    abroad: "خارج المغرب: {starter} (Starter) و{pro} (Pro)، بـ {currencies}.",
+    abroad: "خارج المغرب:",
     deal: {
       title: "عرض أول زبون",
       body: "موقع لنشاطك التجاري بـ {price} {currency} لأول {slots} زبائن. في المقابل: شهادة منك وتقييم على Google بعد نشر الموقع.",
