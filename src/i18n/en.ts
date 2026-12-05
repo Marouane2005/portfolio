@@ -7,15 +7,15 @@ export const en: Dict = {
   langName: "English",
   currency: "DH",
   meta: {
-    title: "Marouane El Aasri, web developer in Tangier",
+    title: "Marouane El Aasri, web developer",
     description:
-      "Websites for Tangier shops and businesses, delivered fast. Starter 3,000 DH, Pro 5,000 DH. Free preview before any payment.",
+      "Websites for businesses anywhere, in Morocco and abroad, delivered fast. Starter 3,000 DH, Pro 5,000 DH. Free preview before any payment.",
   },
   nav: { work: "Work", offers: "Offers", contact: "Contact", skip: "Skip to content", menu: "Sections", langs: "Language" },
   hero: {
     role: "Web developer",
     city: "Tangier, Morocco",
-    title: "Websites for Tangier businesses, delivered fast.",
+    title: "Websites for businesses anywhere, delivered fast.",
     lead: "I design and build your site, from layout to launch. You see a free preview before you pay anything.",
     whatsapp: "Message on WhatsApp",
     work: "See the work",
@@ -90,5 +90,5 @@ export const en: Dict = {
     whatsappDeal: "Hello Marouane, I am interested in the first-client deal for my website.",
     emailSubject: "Website for my business",
   },
-  jsonLd: { description: "Web developer in Tangier: websites for local shops and businesses." },
+  jsonLd: { description: "Web developer based in Tangier: websites for businesses in Morocco and abroad." },
 };

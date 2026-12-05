@@ -6,15 +6,15 @@ export const fr = {
   langName: "Français",
   currency: "DH",
   meta: {
-    title: "Marouane El Aasri, développeur web à Tanger",
+    title: "Marouane El Aasri, développeur web",
     description:
-      "Sites web pour les commerces et entreprises de Tanger, livrés vite. Starter 3 000 DH, Pro 5 000 DH. Aperçu gratuit avant tout paiement.",
+      "Sites web pour les commerces et entreprises, partout (Maroc et à l'étranger), livrés vite. Starter 3 000 DH, Pro 5 000 DH. Aperçu gratuit avant tout paiement.",
   },
   nav: { work: "Travaux", offers: "Offres", contact: "Contact", skip: "Aller au contenu", menu: "Sections", langs: "Langue" },
   hero: {
     role: "Développeur web",
     city: "Tanger, Maroc",
-    title: "Des sites web pour les commerces de Tanger, livrés vite.",
+    title: "Des sites web pour les commerces, partout, livrés vite.",
     lead: "Je conçois et je développe votre site, de la maquette à la mise en ligne. Vous voyez un aperçu gratuit avant de payer quoi que ce soit.",
     whatsapp: "Écrire sur WhatsApp",
     work: "Voir les travaux",
@@ -89,7 +89,7 @@ export const fr = {
     whatsappDeal: "Bonjour Marouane, je suis intéressé par l'offre premier client pour mon site web.",
     emailSubject: "Site web pour mon activité",
   },
-  jsonLd: { description: "Développeur web à Tanger : sites vitrines pour commerces et entreprises." },
+  jsonLd: { description: "Développeur web basé à Tanger : sites vitrines pour commerces et entreprises, au Maroc et à l'étranger." },
 };
 
 export type Dict = typeof fr;

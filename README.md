@@ -1,6 +1,6 @@
 # Marouane El Aasri, portfolio
 
-One-page site selling website builds to local businesses in Tangier. Astro (static output) and Tailwind CSS 4, no client-side framework, self-hosted fonts. Three languages on separate static routes: French `/` (default), Arabic `/ar/` (RTL), English `/en/`.
+One-page site selling website builds to businesses in Morocco and abroad. Astro (static output) and Tailwind CSS 4, no client-side framework, self-hosted fonts. Three languages on separate static routes: French `/` (default), Arabic `/ar/` (RTL), English `/en/`.
 
 ## Run
 
